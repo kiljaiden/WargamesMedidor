@@ -399,3 +399,24 @@ function V:Iniciar()
 	A:On("ACTIVE_TALENT_GROUP_CHANGED", function() A:Despues(1, function() V:PorRol() end) end)
 	A:Despues(3, function() V:PorRol() end)
 end
+
+-- Registro común de estilo (lo administra JaidenUI+). "" y 1 son los valores de serie.
+do
+	local E = _G.WargamesEstilo or {}; _G.WargamesEstilo = E; E.addons = E.addons or {}
+	E.addons[A.ADDON] = {
+		claves = function() return { font = true, letra = true, barra = true, escala = true } end,
+		leer = function()
+			local d = A.db; if not d then return end
+			return { font = d.fuente ~= A.DEFAULTS.fuente and d.fuente or "", letra = d.tamTexto / A.DEFAULTS.tamTexto,
+				barra = d.textura ~= A.DEFAULTS.textura and d.textura or "", escala = d.ventanas[1] and d.ventanas[1].escala or 1 }
+		end,
+		poner = function(t)
+			local d = A.db; if not d then return end
+			if t.font then d.fuente = t.font ~= "" and t.font or A.DEFAULTS.fuente end
+			if t.barra then d.textura = t.barra ~= "" and t.barra or A.DEFAULTS.textura end
+			if t.letra then d.tamTexto = math.max(8, math.min(16, math.floor(A.DEFAULTS.tamTexto * t.letra + 0.5))) end
+			if t.escala then for _, v in ipairs(d.ventanas) do v.escala = t.escala end end
+			A.Medidor:Cambiar(d.ventanas)
+		end,
+	}
+end

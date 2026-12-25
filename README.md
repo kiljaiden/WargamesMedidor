@@ -6,10 +6,10 @@
 
 Mide el combate y lo cuenta de forma clara: quién hizo qué, qué falló y cómo murió cada uno.
 
-![versión](https://img.shields.io/badge/versión-1.2.0-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
+![versión](https://img.shields.io/badge/versión-1.2.1-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
 
 > [!NOTE]
-> **[Descargar la versión 1.2.0](https://github.com/kiljaiden/WargamesMedidor/releases/latest)**
+> **[Descargar la versión 1.2.1](https://github.com/kiljaiden/WargamesMedidor/releases/latest)**
 
 <p align="center">
   <img src="captura.png" alt="Wargames Medidor en el juego" width="900">
