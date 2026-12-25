@@ -1,0 +1,40 @@
+## Interface: 30300
+## Title: |cffd4a017Wargames|r Medidor
+## Notes: Medidor de daño, sanación y absorciones: más de 50 modos, ficha de jugador, autopsia de muertes, medallas y récords.
+## Notes-esES: Medidor de daño, sanación y absorciones: más de 50 modos, ficha de jugador, autopsia de muertes, medallas y récords.
+## Notes-esMX: Medidor de daño, sanación y absorciones: más de 50 modos, ficha de jugador, autopsia de muertes, medallas y récords.
+## Author: Don Arequipa - Líder de la Comunidad Wargames
+## X-License: Todos los derechos reservados (ver LICENCIA.txt)
+## X-Copyright: Copyright (c) 2026 Don Arequipa - Líder de la Comunidad Wargames
+## X-Dedicatoria: Creado por Don Arequipa - Líder de la Comunidad Wargames
+## Version: 1.1.2
+## IconTexture: Interface\AddOns\WargamesMedidor\Media\logo
+## SavedVariables: WargamesMedidorDB
+## SavedVariablesPerCharacter: WargamesMedidorPJ
+## OptionalDeps: LibSharedMedia-3.0, SharedMedia, Centinela, Details, Skada, Centinela_DamageMeter, EllesmereUIDamageMeters
+
+Canal.lua
+Core.lua
+Data\Escudos.lua
+Data\Control.lua
+Data\Jefes.lua
+Data\Fallos.lua
+Data\Hechizos.lua
+Motor\Grupo.lua
+Motor\Datos.lua
+Motor\Auras.lua
+Motor\Absorciones.lua
+Motor\Registro.lua
+Motor\Combate.lua
+Motor\Modos.lua
+Motor\Prueba.lua
+Motor\Exclusivo.lua
+UI\Tema.lua
+UI\Estilos.lua
+UI\Medidor.lua
+UI\Selector.lua
+UI\Ficha.lua
+UI\Informe.lua
+UI\Anuncio.lua
+UI\Opciones.lua
+UI\Minimapa.lua
