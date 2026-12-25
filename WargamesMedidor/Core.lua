@@ -119,6 +119,26 @@ A:On("ADDON_LOADED", function(n)
 	A.db = A.Rellenar(WargamesMedidorDB, A.DEFAULTS)
 	if #A.db.ventanas == 0 then A.db.ventanas[1] = A.Copiar(A.VENTANA) end
 	for _, v in ipairs(A.db.ventanas) do A.Rellenar(v, A.VENTANA) end
+	-- perfiles: todo el aspecto y los ajustes; nunca récords, ensayos, apodos ni a quién susurras
+	ns.Perfiles:Init({ addon = ADDON, db = A.db, serie = A.DEFAULTS,
+		fuera = { records = true, ensayo = true, apodos = true, anuncio = true, minimapa = true, propios = true },
+		extra = function(k, v, Limpiar)
+			if k ~= "ventanas" or type(v) ~= "table" then return end
+			local l = {}
+			for i = 1, 8 do if type(v[i]) == "table" then l[#l + 1] = Limpiar(v[i], A.VENTANA) end end
+			return l
+		end,
+		aplicar = function()
+			local l = A.db.ventanas
+			if #l == 0 then l[1] = A.Copiar(A.VENTANA) end
+			for _, v in ipairs(l) do A.Rellenar(v, A.VENTANA) end
+			A.db.antes = nil
+			if not A.listo then return end
+			A.Medidor:Cambiar(l)
+			if A.Exclusivo and A.Exclusivo.Cambiar then A.Exclusivo:Cambiar() end
+			if A.Opciones.f and A.Opciones.f:IsShown() then A.Opciones.v = 1; A.Opciones:Pintar() end
+		end })
+	A.Perfiles = ns.Perfiles
 	A.Datos:Cargar()
 end)
 
@@ -136,7 +156,7 @@ local AYUDA = {
 	"/wmed: muestra u oculta las ventanas", "/wmed opciones: ajustes", "/wmed prueba: datos de muestra para ver el diseño",
 	"/wmed nueva: otra ventana", "/wmed reiniciar: borra los datos", "/wmed informe: medallas del último combate",
 	"/wmed anunciar: manda la lista al chat", "/wmed ensayo 60: mide tu daño 60 segundos en el muñeco y guarda tu récord",
-	"/wmed apodo Nombre Apodo: cambia cómo ves a alguien (sin apodo, lo quita)", "/wmed fijar: bloquea o libera las ventanas",
+	"/wmed perfil Nombre: cambia de perfil (sin nombre, enseña los que tienes)", "/wmed apodo Nombre Apodo: cambia cómo ves a alguien (sin apodo, lo quita)", "/wmed fijar: bloquea o libera las ventanas",
 }
 SLASH_WARGAMESMEDIDOR1 = "/wmed"
 SLASH_WARGAMESMEDIDOR2 = "/medidor"
@@ -156,6 +176,9 @@ SlashCmdList["WARGAMESMEDIDOR"] = function(msg)
 		local f = not A.db.ventanas[1].fijada
 		for _, v in ipairs(A.db.ventanas) do v.fijada = f end
 		A.Medidor:Aplicar(); A:Print(f and "ventanas fijadas." or "ventanas libres.")
+	elseif o == "perfil" then
+		if resto == "" then A:Print("perfil «" .. A.Perfiles:Actual() .. "». Tienes: " .. table.concat(A.Perfiles:Lista(), ", ") .. ".")
+		else local ok, e = A.Perfiles:Usar(resto); A:Print(ok and ("perfil «" .. resto .. "» puesto.") or (e .. ".")) end
 	elseif o == "apodo" then
 		local n, ap = resto:match("^(%S+)%s*(.*)$")
 		if not n then A:Print("escribe /wmed apodo Nombre Apodo") return end

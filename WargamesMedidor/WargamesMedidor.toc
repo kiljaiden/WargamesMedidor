@@ -7,13 +7,14 @@
 ## X-License: Todos los derechos reservados (ver LICENCIA.txt)
 ## X-Copyright: Copyright (c) 2026 Don Arequipa - Líder de la Comunidad Wargames
 ## X-Dedicatoria: Creado por Don Arequipa - Líder de la Comunidad Wargames
-## Version: 1.1.2
+## Version: 1.2.0
 ## IconTexture: Interface\AddOns\WargamesMedidor\Media\logo
 ## SavedVariables: WargamesMedidorDB
 ## SavedVariablesPerCharacter: WargamesMedidorPJ
 ## OptionalDeps: LibSharedMedia-3.0, SharedMedia, Centinela, Details, Skada, Centinela_DamageMeter, EllesmereUIDamageMeters
 
 Canal.lua
+Perfiles.lua
 Core.lua
 Data\Escudos.lua
 Data\Control.lua

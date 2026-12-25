@@ -7,7 +7,7 @@ local T = A.Tema
 local O = { v = 1, tab = "Rápido" }
 A.Opciones = O
 
-local SECC = { { "Rápido", "v_rayo" }, { "Vistas", "v_vistas" }, { "Datos", "v_ojo" }, { "Combate", "v_espadas" }, { "Mis modos", "v_mezcla" }, { "Récords", "g_corona" } }
+local SECC = { { "Rápido", "v_rayo" }, { "Vistas", "v_vistas" }, { "Datos", "v_ojo" }, { "Combate", "v_espadas" }, { "Mis modos", "v_mezcla" }, { "Récords", "g_corona" }, { "Perfiles", "g_ficha" } }
 local CON_VISTA = { ["Rápido"] = true, Vistas = true, Datos = true }   -- secciones con vista previa al lado
 local X0, AN, AL = 92, 872, 572
 
@@ -301,6 +301,59 @@ P["Récords"] = function(p)
 		p.ens:SetText(#e > 0 and "Ensayos en el muñeco   " .. table.concat(e, "   ·   ") or "Mídete en el muñeco con /wmed ensayo 60")
 		p.l:Poner(l, 0, mx)
 	end)
+end
+
+P.Perfiles = function(p)
+	local Pf = A.Perfiles
+	Titulo(p, C1, 0, "Tus perfiles")
+	Nota(p, C1, -20, 340, "Cada personaje usa el suyo. Guardan ventanas, piel, letra y ajustes; tus récords y apodos no cambian.")
+	p.f, p.salto = {}, 0
+	for i = 1, 10 do
+		local f = T:Boton(p, "", 300, 28, function(s) if s.n then Pf:Usar(s.n); O:Pintar() end end)
+		f:SetPoint("TOPLEFT", C1, -54 - (i - 1) * 32)
+		f.fs:SetJustifyH("LEFT"); f.fs:ClearAllPoints(); f.fs:SetPoint("LEFT", 10, 0); f.fs:SetPoint("RIGHT", -8, 0)
+		f.x = T:Glifo(p, "cerrar", 18, "Borrar este perfil", function()
+			local ok, e = Pf:Borrar(f.n); if not ok then A:Print(e .. ".") end; O:Pintar()
+		end)
+		f.x:SetPoint("LEFT", f, "RIGHT", 6, 0)
+		f:EnableMouseWheel(true)
+		f:SetScript("OnMouseWheel", function(_, d) p.salto = math.max(0, math.min(p.salto - d, math.max(#Pf:Lista() - 10, 0))); p.Ver() end)
+		p.f[i] = f
+	end
+	p.Ver = function()
+		local l = Pf:Lista()
+		for i, f in ipairs(p.f) do
+			local n = l[i + p.salto]
+			f.n = n
+			if n then
+				local c = Pf:Cuantos(n)
+				f:Poner(n .. (n == Pf:Actual() and "  |cff55dd55en uso|r" or c > 0 and ("  |cffb0a890" .. c .. (c == 1 and " personaje|r" or " personajes|r")) or ""))
+				f:Marcar(n == Pf:Actual()); f:Show()
+				if n == Pf:Actual() or n == Pf.GENERAL then f.x:Hide() else f.x:Show() end
+			else f:Hide(); f.x:Hide() end
+		end
+	end
+	Leer(p, p.Ver)
+	local X = 390
+	Titulo(p, X, 0, "Perfil nuevo")
+	local c = T:Caja(p, 220, 24); c:SetPoint("TOPLEFT", X, -22)
+	local b = T:Boton(p, "Crear con lo que tengo", 150, 24, function()
+		local ok, e = Pf:Crear(c:GetText())
+		if ok then c:SetText(""); c:ClearFocus() else A:Print(e .. ".") end
+		O:Pintar()
+	end); b:SetPoint("TOPLEFT", X + 226, -22)
+	Titulo(p, X, -72, "Compartir")
+	local s = T:Caja(p, 376, 24); s:SetPoint("TOPLEFT", X, -94)
+	local ex = T:Boton(p, "Exportar", 185, 26, function() s:SetText(Pf:Exportar()); s:SetFocus(); s:HighlightText(); A:Print("pulsa Ctrl+C para copiar el perfil «" .. Pf:Actual() .. "».") end)
+	ex:SetPoint("TOPLEFT", X, -124)
+	local im = T:Boton(p, "Importar lo pegado", 185, 26, function()
+		local n, e = Pf:Importar(s:GetText())
+		if n then s:SetText(""); s:ClearFocus(); Pf:Usar(n); A:Print("perfil «" .. n .. "» importado y puesto.") else A:Print(e .. ".") end
+		O:Pintar()
+	end); im:SetPoint("TOPLEFT", X + 191, -124)
+	Nota(p, X, -158, 376, "Exportar escribe el texto en la caja; cópialo con Ctrl+C. Para importar, pégalo con Ctrl+V. Entra como perfil nuevo y no pisa los tuyos.")
+	Titulo(p, X, -218, "Empezar de cero")
+	local d = T:Boton(p, "Dejar este perfil de serie", 220, 26, function() Pf:DeSerie(); O.v = 1; O:Pintar() end); d:SetPoint("TOPLEFT", X, -240)
 end
 
 -- ---------------------------------------------------------------- vista previa en vivo, con una banda de muestra

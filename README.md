@@ -6,10 +6,10 @@
 
 Mide el combate y lo cuenta de forma clara: quién hizo qué, qué falló y cómo murió cada uno.
 
-![versión](https://img.shields.io/badge/versión-1.1.2-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
+![versión](https://img.shields.io/badge/versión-1.2.0-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
 
 > [!NOTE]
-> **[Descargar la versión 1.1.2](https://github.com/kiljaiden/WargamesMedidor/releases/latest)**
+> **[Descargar la versión 1.2.0](https://github.com/kiljaiden/WargamesMedidor/releases/latest)**
 
 <p align="center">
   <img src="captura.png" alt="Wargames Medidor en el juego" width="900">
@@ -35,6 +35,12 @@ Mide el combate y lo cuenta de forma clara: quién hizo qué, qué falló y cóm
 - Vistas distintas: barras, lista, carrera, termómetros, columnas, orbes y flotante.
 - Varias ventanas a la vez y modo de prueba para colocarlas.
 
+### Perfiles
+
+- Cada personaje usa el suyo; crea, copia, borra o vuelve al de serie.
+- Se exportan e importan como texto. Lo importado entra como perfil nuevo y no pisa los tuyos.
+- Tus récords y apodos no cambian al cambiar de perfil.
+
 ### Convivencia
 
 - Oculta los demás medidores para no ver datos repetidos. Se puede apagar.
@@ -52,6 +58,7 @@ Mide el combate y lo cuenta de forma clara: quién hizo qué, qué falló y cóm
 | `/wmed anunciar` | Manda la lista al chat |
 | `/wmed ensayo 60` | Mide tu daño 60 segundos en el muñeco |
 | `/wmed apodo Nombre Apodo` | Cambia cómo ves a alguien |
+| `/wmed perfil Nombre` | Cambia de perfil |
 | `/wmed fijar` | Bloquea o libera las ventanas |
 
 ## Instalación
