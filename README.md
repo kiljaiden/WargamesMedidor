@@ -11,6 +11,10 @@ Mide el combate y lo cuenta de forma clara: quién hizo qué, qué falló y cóm
 > [!NOTE]
 > **[Descargar la versión 1.1.2](https://github.com/kiljaiden/WargamesMedidor/releases/latest)**
 
+<p align="center">
+  <img src="captura.png" alt="Wargames Medidor en el juego" width="900">
+</p>
+
 ## Funciones
 
 ### Qué mide
