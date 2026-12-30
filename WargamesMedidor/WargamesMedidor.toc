@@ -7,7 +7,7 @@
 ## X-License: Todos los derechos reservados (ver LICENCIA.txt)
 ## X-Copyright: Copyright (c) 2026 Don Arequipa - Líder de la Comunidad Wargames
 ## X-Dedicatoria: Creado por Don Arequipa - Líder de la Comunidad Wargames
-## Version: 1.2.1
+## Version: 1.2.2
 ## IconTexture: Interface\AddOns\WargamesMedidor\Media\logo
 ## SavedVariables: WargamesMedidorDB
 ## SavedVariablesPerCharacter: WargamesMedidorPJ
